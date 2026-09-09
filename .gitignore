@@ -1,0 +1,30 @@
+# Compiled Java & Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs & PIDs
+logs/
+*.log
+*.pid
+
+# Node.js & Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+dist-ssr/
+*.local
+
+# IDEs & Editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# OS / Misc
+Thumbs.db

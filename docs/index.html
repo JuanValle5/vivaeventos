@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VivaEventos S.A.S. - Arquitectura de Microservicios</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Mermaid.js para diagramas de arquitectura -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        code, pre {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navegación Superior -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-indigo-500 to-pink-500 p-2 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="ticket" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight">VivaEventos<span class="text-indigo-400">.Architecture</span></span>
+                    <span class="block text-xs text-slate-400 font-mono">Backend Microservicios • Java 21</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                <a href="#problema" class="hover:text-indigo-400 transition-colors">El Problema</a>
+                <a href="#arquitectura" class="hover:text-indigo-400 transition-colors">Arquitectura Global</a>
+                <a href="#infraestructura" class="hover:text-indigo-400 transition-colors">Infraestructura</a>
+                <a href="#microservicios" class="hover:text-indigo-400 transition-colors">Los 7 Servicios</a>
+                <a href="#flujo" class="hover:text-indigo-400 transition-colors">Ciclo de Compra</a>
+                <a href="#entrevistas" class="hover:text-indigo-400 transition-colors">Guía Entrevistas</a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-2"></span> Sistema en Vivo
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden pt-20 pb-28 border-b border-slate-900 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_50%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-semibold tracking-wide uppercase mb-8">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Guía Integral de Ingeniería de Software
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight">
+                Cómo Diseñar y Defender una Arquitectura de <span class="gradient-text">Microservicios de Alta Concurrencia</span>
+            </h1>
+            <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+                Desglose técnico y conceptual de la solución para <strong>VivaEventos S.A.S.</strong>: tolerancia a fallos, prevención atómica de sobreventa, control criptográfico antifraude y transacciones distribuidas.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="#microservicios" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all shadow-lg shadow-indigo-600/25">
+                    <i data-lucide="cpu" class="w-5 h-5"></i> Explorar Microservicios
+                </a>
+                <a href="#entrevistas" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold transition-all">
+                    <i data-lucide="book-open" class="w-5 h-5"></i> Preparación para Entrevistas Técnicas
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-20 space-y-32">
+
+        <!-- 1. El Problema del Negocio -->
+        <section id="problema" class="scroll-mt-24">
+            <div class="flex items-center gap-3 text-indigo-400 font-mono text-sm uppercase tracking-wider mb-3">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i> Caso de Negocio Real
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-white mb-6">El Dilema de VivaEventos S.A.S.</h2>
+            <p class="text-slate-400 leading-relaxed text-lg max-w-4xl mb-12">
+                Los organizadores de eventos operaban con WhatsApp, transferencias por capturas de pantalla y listas en Excel. El gerente identificó <strong>3 dolores mortales</strong> que amenazaban la supervivencia de la empresa:
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-900/60 border border-red-500/20 p-8 rounded-2xl relative overflow-hidden group hover:border-red-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center mb-6">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">1. Sobreventa en Drops</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Cuando se abre la venta, miles de usuarios intentan comprar en simultáneo. Si dos personas compran la última boleta al mismo tiempo, el aforo se desborda, causando caos de orden público el día del evento.
+                    </p>
+                    <div class="text-xs font-mono text-indigo-400 bg-indigo-500/10 p-3 rounded-lg border border-indigo-500/20">
+                        <strong>Solución Técnica:</strong> Bloqueo optimista con versión (@Version) en BD + TTL de reserva en memoria (15 min).
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/60 border border-amber-500/20 p-8 rounded-2xl relative overflow-hidden group hover:border-amber-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-6">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">2. Fraude, Reventa y Coladeras</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        La gente comparte capturas de pantalla de boletas o revende el mismo ticket a varias personas. En la puerta, el personal suele tener celular con mala señal 3G/4G y la fila no se puede detener.
+                    </p>
+                    <div class="text-xs font-mono text-indigo-400 bg-indigo-500/10 p-3 rounded-lg border border-indigo-500/20">
+                        <strong>Solución Técnica:</strong> QR con token JWT firmado criptográficamente (offline-tolerant) y estado atómico 'USED'.
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/60 border border-blue-500/20 p-8 rounded-2xl relative overflow-hidden group hover:border-blue-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6">
+                        <i data-lucide="credit-card" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">3. Caídas en Cascada y Doble Cobro</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Las pasarelas en Colombia (PSE, Wompi) responden con pagos "pendientes" que se confirman minutos después vía webhook. Si el webhook se reintenta, no se puede cobrar dos veces ni botar la orden.
+                    </p>
+                    <div class="text-xs font-mono text-indigo-400 bg-indigo-500/10 p-3 rounded-lg border border-indigo-500/20">
+                        <strong>Solución Técnica:</strong> Clave de Idempotencia única + Eventos asíncronos desacoplados en RabbitMQ.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Arquitectura Global -->
+        <section id="arquitectura" class="scroll-mt-24">
+            <div class="flex items-center gap-3 text-indigo-400 font-mono text-sm uppercase tracking-wider mb-3">
+                <i data-lucide="layers" class="w-5 h-5"></i> Diseño de Sistemas
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-white mb-4">Mapa de Arquitectura Distribuida</h2>
+            <p class="text-slate-400 text-lg mb-8 max-w-3xl leading-relaxed">
+                Cada servicio es autónomo, posee su propio esquema de base de datos y se comunica con el exterior a través del API Gateway y entre sí mediante mensajería reactiva con RabbitMQ.
+            </p>
+
+            <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl relative overflow-x-auto">
+                <div class="mermaid text-center">
+graph TD
+    Client["📱 Clientes / Organizadores / Logística"] -->|Petición HTTP| Gateway["⚡ API Gateway (Spring Cloud Gateway: 8080)"]
+
+    subgraph "Perímetro y Seguridad"
+        Gateway -->|/api/auth/**| Auth["🔐 auth-service (8081)"]
+    end
+
+    subgraph "Core de Negocio (Síncrono REST)"
+        Gateway -->|/api/events/**| Event["🎪 event-service (8082)"]
+        Gateway -->|/api/orders/**| Order["🛒 order-service (8083)"]
+        Gateway -->|/api/payments/**| Payment["💳 payment-service (8084)"]
+        Gateway -->|/api/tickets/**| Ticket["🎟️ ticket-service (8085)"]
+    end
+
+    subgraph "Broker de Eventos Asíncronos (Tolerancia a Fallos)"
+        Payment -.->|PaymentCompletedEvent| RabbitMQ["🐰 RabbitMQ (Exchange: vivaeventos.exchange)"]
+        Order -.->|OrderConfirmedEvent| RabbitMQ
+        Ticket -.->|TicketsGeneratedEvent| RabbitMQ
+        RabbitMQ -->|Consumo en Cola| Notif["📬 notification-service (8086)"]
+        Notif -->|SMTP| Mailpit["✉️ Mailpit (Email Sandbox)"]
+    end
+
+    subgraph "Persistencia Aislada (Database per Service en PostgreSQL)"
+        Auth --> DB_Auth[("viva_auth_db")]
+        Event --> DB_Event[("viva_event_db")]
+        Order --> DB_Order[("viva_order_db")]
+        Payment --> DB_Payment[("viva_payment_db")]
+        Ticket --> DB_Ticket[("viva_ticket_db")]
+    end
+                </div>
+            </div>
+
+            <div class="mt-8 grid sm:grid-cols-3 gap-6">
+                <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl">
+                    <div class="text-indigo-400 font-bold mb-2 flex items-center gap-2">
+                        <i data-lucide="database" class="w-4 h-4"></i> Database-per-Service
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Ningún servicio lee ni escribe en las tablas de otro. Si <code>payment-service</code> necesita datos de una orden, los recibe mediante eventos de dominio o consultas a través de APIs públicas.
+                    </p>
+                </div>
+                <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl">
+                    <div class="text-indigo-400 font-bold mb-2 flex items-center gap-2">
+                        <i data-lucide="git-branch" class="w-4 h-4"></i> Patrón Saga Coreografiado
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        No hay transacciones distribuidas pesadas (Two-Phase Commit). Los servicios reaccionan a eventos: Orden Creada &rarr; Pago Exitoso &rarr; Boletas Emitidas &rarr; Email Enviado.
+                    </p>
+                </div>
+                <div class="p-6 bg-slate-900/50 border border-slate-800/80 rounded-2xl">
+                    <div class="text-indigo-400 font-bold mb-2 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> Aislamiento de Fallas
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Si el servidor de correos o la pasarela de pagos se cuelga, el núcleo de ventas y la validación en puerta continúan funcionando al 100% sin degradarse.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Infraestructura -->
+        <section id="infraestructura" class="scroll-mt-24">
+            <div class="flex items-center gap-3 text-indigo-400 font-mono text-sm uppercase tracking-wider mb-3">
+                <i data-lucide="server" class="w-5 h-5"></i> Despliegue y Contenedores
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-white mb-4">La Infraestructura Base (Docker Stack)</h2>
+            <p class="text-slate-400 text-lg mb-8 max-w-3xl leading-relaxed">
+                Todo el ecosistema se levanta con un solo comando: <code class="text-indigo-300 font-mono bg-slate-900 px-2 py-1 rounded">docker compose up -d</code>.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- PostgreSQL -->
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-indigo-400 font-bold flex items-center gap-2">
+                            <i data-lucide="database" class="w-5 h-5"></i> PostgreSQL 16
+                        </span>
+                        <span class="text-xs font-mono bg-indigo-500/10 text-indigo-400 px-2 py-1 rounded border border-indigo-500/20">Puerto 5433</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        Ejecuta el script <code class="text-slate-200 font-mono">init-databases.sql</code> al arrancar para aprovisionar automáticamente las 5 bases de datos aisladas:
+                    </p>
+                    <ul class="text-xs font-mono text-slate-300 space-y-1 mb-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> viva_auth_db</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> viva_event_db</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> viva_order_db</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> viva_payment_db</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> viva_ticket_db</li>
+                    </ul>
+                    <div class="text-[11px] text-slate-500 bg-slate-950 p-2.5 rounded-lg border border-slate-800 font-mono">
+                        Nota: Se mapeó al puerto 5433 para evitar colisiones con otros servidores Postgres locales.
+                    </div>
+                </div>
+
+                <!-- RabbitMQ -->
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-indigo-400 font-bold flex items-center gap-2">
+                            <i data-lucide="repeat" class="w-5 h-5"></i> RabbitMQ 3.13
+                        </span>
+                        <span class="text-xs font-mono bg-indigo-500/10 text-indigo-400 px-2 py-1 rounded border border-indigo-500/20">5672 / 15672</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        Manejador de colas con plugin de administración web activo en <code class="text-slate-200 font-mono">localhost:15672</code>.
+                    </p>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-xs space-y-1.5 font-mono mb-4 text-slate-300">
+                        <div><strong class="text-indigo-300">Exchange:</strong> vivaeventos.exchange (Topic)</div>
+                        <div><strong class="text-indigo-300">Routing Keys:</strong> payment.completed, order.confirmed, ticket.generated</div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Garantiza entrega duradera y serialización en JSON mediante <code class="text-indigo-300">Jackson2JsonMessageConverter</code>.
+                    </p>
+                </div>
+
+                <!-- Mailpit -->
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-indigo-400 font-bold flex items-center gap-2">
+                            <i data-lucide="mail" class="w-5 h-5"></i> Mailpit Sandbox
+                        </span>
+                        <span class="text-xs font-mono bg-indigo-500/10 text-indigo-400 px-2 py-1 rounded border border-indigo-500/20">1025 / 8025</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        Servidor SMTP simulado con interfaz web en <code class="text-slate-200 font-mono">http://localhost:8025</code>.
+                    </p>
+                    <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                        Permite inspeccionar en vivo el HTML enviado al comprador con sus boletas y los códigos QR en imagen Base64 sin gastar créditos en SendGrid ni mandar correos a buzones reales.
+                    </p>
+                    <div class="text-[11px] text-emerald-400/90 bg-emerald-500/10 p-2.5 rounded-lg border border-emerald-500/20 font-mono">
+                        Estado: Activo recibiendo boletas digitales.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Los 7 Microservicios en Detalle -->
+        <section id="microservicios" class="scroll-mt-24">
+            <div class="flex items-center gap-3 text-indigo-400 font-mono text-sm uppercase tracking-wider mb-3">
+                <i data-lucide="cpu" class="w-5 h-5"></i> Radiografía del Código
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-white mb-4">Los 7 Microservicios en Profundidad</h2>
+            <p class="text-slate-400 text-lg mb-12 max-w-3xl leading-relaxed">
+                Cada componente tiene una sola responsabilidad (*Single Responsibility Principle*). Haz clic en los servicios para entender su funcionamiento interno y su código crítico.
+            </p>
+
+            <div class="space-y-6">
+
+                <!-- 1. Gateway -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-sm">01</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">gateway-service</h3>
+                                <span class="text-xs text-slate-400 font-mono">Spring Cloud Gateway • Puerto 8080</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono bg-purple-500/10 text-purple-400 px-3 py-1 rounded-full border border-purple-500/20">Reactive Netty</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        Punto único de entrada perimetral. Los clientes y aplicaciones móviles solo conocen el puerto 8080. Se encarga de aplicar políticas de CORS globales, enrutar las peticiones al microservicio correspondiente y proteger la topología interna.
+                    </p>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 font-mono text-xs text-slate-300 overflow-x-auto">
+<span class="text-purple-400">spring.cloud.gateway.routes:</span>
+  - id: auth-service    &rarr; uri: http://localhost:8081 | predicates: Path=/api/auth/**
+  - id: event-service   &rarr; uri: http://localhost:8082 | predicates: Path=/api/events/**
+  - id: order-service   &rarr; uri: http://localhost:8083 | predicates: Path=/api/orders/**
+  - id: payment-service &rarr; uri: http://localhost:8084 | predicates: Path=/api/payments/**, /api/mock-gateway/**
+  - id: ticket-service  &rarr; uri: http://localhost:8085 | predicates: Path=/api/tickets/**
+                    </div>
+                </div>
+
+                <!-- 2. Auth -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-sm">02</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">auth-service</h3>
+                                <span class="text-xs text-slate-400 font-mono">Spring Security + JJWT 0.12 • Puerto 8081 • viva_auth_db</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full border border-blue-500/20">RBAC Stateless</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        Control de acceso basado en roles (<code class="text-indigo-300">ROLE_ADMIN</code>, <code class="text-indigo-300">ROLE_ORGANIZER</code>, <code class="text-indigo-300">ROLE_CUSTOMER</code>, <code class="text-indigo-300">ROLE_LOGISTICS</code>). Genera tokens firmados con HMAC-SHA512. Incluye sembrado de datos inicial (<code class="text-indigo-300">DataInitializer</code>) para contar con usuarios listos para pruebas inmediatamente.
+                    </p>
+                </div>
+
+                <!-- 3. Event -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">03</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">event-service</h3>
+                                <span class="text-xs text-slate-400 font-mono">Spring Data JPA • Puerto 8082 • viva_event_db</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/20">Aforo & Auditoría</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        Administra eventos, localidades (General, VIP), cupones promocionales y la <strong>tabla de auditoría obligatoria</strong> (<code class="text-indigo-300">EventAuditLog</code>). Cada vez que un organizador modifica precios o cupos, el sistema exige un motivo y registra el valor anterior, valor nuevo, autor y timestamp.
+                    </p>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 font-mono text-xs text-slate-300">
+<span class="text-emerald-400">// Control de Concurrencia Optimista en TicketTier.java</span>
+@Version
+private Long version; <span class="text-slate-500">// Hibernate aborta si dos hilos intentan reservar el mismo cupo</span>
+                    </div>
+                </div>
+
+                <!-- 4. Order -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">04</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">order-service</h3>
+                                <span class="text-xs text-slate-400 font-mono">Patrón Saga + @Scheduled • Puerto 8083 • viva_order_db</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono bg-amber-500/10 text-amber-400 px-3 py-1 rounded-full border border-amber-500/20">Anti-Sobreventa</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        Crea órdenes en estado <code class="text-amber-300 font-mono">PENDING_PAYMENT</code> bloqueando atómicamente el aforo en <code class="text-indigo-300">event-service</code>. 
+                        Aplica una expiración por TTL de 15 minutos: una tarea en segundo plano (<code class="text-indigo-300">releaseExpiredOrders</code>) busca cada 60 segundos órdenes vencidas y devuelve los cupos automáticamente a la venta.
+                    </p>
+                </div>
+
+                <!-- 5. Payment -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-sm">05</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">payment-service</h3>
+                                <span class="text-xs text-slate-400 font-mono">Idempotencia + Mock Sandbox • Puerto 8084 • viva_payment_db</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono bg-red-500/10 text-red-400 px-3 py-1 rounded-full border border-red-500/20">Webhooks Asíncronos</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        Exige un encabezado o campo <code class="text-red-300 font-mono">idempotencyKey</code> único para evitar que una conexión intermitente cobre dos veces. Incluye un controlador simulador de pasarela (<code class="text-indigo-300">MockGatewayController</code>) para disparar callbacks asíncronos y publicar el evento <code class="text-indigo-300">PaymentCompletedEvent</code> en RabbitMQ.
+                    </p>
+                </div>
+
+                <!-- 6. Ticket -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold text-sm">06</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">ticket-service</h3>
+                                <span class="text-xs text-slate-400 font-mono">ZXing QR + JWT Offline • Puerto 8085 • viva_ticket_db</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono bg-pink-500/10 text-pink-400 px-3 py-1 rounded-full border border-pink-500/20">Antifraude en Puerta</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        Genera boletas individuales con código QR codificado en Base64. El payload del QR es un token JWT firmado: el dispositivo de logística en puerta puede validar criptográficamente que la boleta no fue falsificada y, al consultar el registro, la marca como <code class="text-emerald-400 font-mono">USED</code> en menos de 50ms, bloqueando de inmediato cualquier segundo escaneo con alerta de fraude (<code class="text-red-400 font-mono">409 ALREADY_USED</code>).
+                    </p>
+                </div>
+
+                <!-- 7. Notification -->
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">07</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">notification-service</h3>
+                                <span class="text-xs text-slate-400 font-mono">Spring Mail + AMQP Listener • Puerto 8086</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full border border-cyan-500/20">Envío Resiliente</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        Escucha la cola <code class="text-cyan-300 font-mono">notification.ticket.generated.queue</code>. Construye una plantilla HTML responsiva con el resumen de la orden y los códigos QR visuales incrustados y la despacha al servidor SMTP de Mailpit. Si el servidor de correos falla, la orden no se pierde y la compra no se cancela.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Flujo End-to-End Interactivo -->
+        <section id="flujo" class="scroll-mt-24">
+            <div class="flex items-center gap-3 text-indigo-400 font-mono text-sm uppercase tracking-wider mb-3">
+                <i data-lucide="play-circle" class="w-5 h-5"></i> Ciclo de Vida Completo
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-white mb-4">Paso a Paso de una Compra Real</h2>
+            <p class="text-slate-400 text-lg mb-8 max-w-3xl leading-relaxed">
+                Así viaja la información entre los microservicios desde que el cliente inicia la compra hasta que entra al concierto:
+            </p>
+
+            <div class="space-y-4 font-mono text-xs">
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 1</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Publicación del Evento y Fijación de Cupos</p>
+                        <p class="text-slate-400 font-mono text-xs">POST /api/events &bull; Se crean localidades General (50 cupos) y VIP (10 cupos) en event-service.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 2</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Auditoría Operativa</p>
+                        <p class="text-slate-400 font-mono text-xs">PUT /api/events/{id}/tiers/{tierId} &bull; El organizador cambia aforo y deja registrado el motivo en EventAuditLog.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 3</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Reserva Atómica de Boletas (Anti-Sobreventa)</p>
+                        <p class="text-slate-400 font-mono text-xs">POST /api/orders &bull; order-service llama a event-service/reserve y descuenta el aforo. Genera orden PENDING_PAYMENT con TTL 15m.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 4</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Intención de Pago con Idempotencia</p>
+                        <p class="text-slate-400 font-mono text-xs">POST /api/payments/intent &bull; payment-service guarda la transacción con su idempotencyKey. Si se repite, no cobra dos veces.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 5</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Confirmación Asíncrona de Pasarela</p>
+                        <p class="text-slate-400 font-mono text-xs">POST /api/mock-gateway/simulate (o webhook real) &bull; Se aprueba la transacción y se publica PaymentCompletedEvent en RabbitMQ.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 6</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Aprobación de la Orden</p>
+                        <p class="text-slate-400 font-mono text-xs">order-service consume PaymentCompletedEvent &bull; Pasa la orden a CONFIRMED y emite OrderConfirmedEvent.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 7</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Emisión de Boletas Criptográficas</p>
+                        <p class="text-slate-400 font-mono text-xs">ticket-service consume OrderConfirmedEvent &bull; Genera boletas individuales, crea token JWT para el QR, renderiza imagen Base64 y emite TicketsGeneratedEvent.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-xl flex items-start gap-4">
+                    <span class="bg-indigo-500/20 text-indigo-300 px-2.5 py-1 rounded font-bold">PASO 8</span>
+                    <div class="space-y-1">
+                        <p class="text-white font-sans font-semibold text-sm">Notificación por Correo Asíncrona</p>
+                        <p class="text-slate-400 font-mono text-xs">notification-service consume TicketsGeneratedEvent &bull; Envía email HTML con boletas y QR a Mailpit (localhost:8025).</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-emerald-500/30 rounded-xl flex items-start gap-4">
+                    <span class="bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded font-bold">PASO 9</span>
+                    <div class="space-y-1">
+                        <p class="text-emerald-300 font-sans font-semibold text-sm">Primer Escaneo en Puerta (Acceso Autorizado)</p>
+                        <p class="text-slate-400 font-mono text-xs">POST /api/tickets/validate-access &bull; Se valida firma criptográfica del QR. Estado pasa de ACTIVE a USED en < 50ms &rarr; 200 OK APPROVED.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/80 border border-red-500/30 rounded-xl flex items-start gap-4">
+                    <span class="bg-red-500/20 text-red-300 px-2.5 py-1 rounded font-bold">PASO 10</span>
+                    <div class="space-y-1">
+                        <p class="text-red-300 font-sans font-semibold text-sm">Segundo Escaneo (Detección de Fraude y Reventa)</p>
+                        <p class="text-slate-400 font-mono text-xs">POST /api/tickets/validate-access &bull; El sistema detecta que la boleta ya tiene un timestamp de uso previo &rarr; 409 Conflict ALREADY_USED.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Guía de Defensa Técnica para Entrevistas -->
+        <section id="entrevistas" class="scroll-mt-24">
+            <div class="flex items-center gap-3 text-indigo-400 font-mono text-sm uppercase tracking-wider mb-3">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i> Masterclass para Ingenieros
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight text-white mb-4">Preguntas Trampa en Entrevistas y Cómo Defenderte</h2>
+            <p class="text-slate-400 text-lg mb-12 max-w-3xl leading-relaxed">
+                Si colocas este proyecto en tu portafolio, estas son las 5 preguntas que un entrevistador senior te hará para saber si realmente entiendes la arquitectura:
+            </p>
+
+            <div class="space-y-8">
+                <!-- Q1 -->
+                <div class="bg-slate-900/80 border border-slate-800 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-indigo-300 mb-3">1. "¿Por qué elegiste microservicios en lugar de un monolito modular?"</h3>
+                    <div class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                        <p><strong>Respuesta de Alto Nivel:</strong></p>
+                        <blockquote class="border-l-2 border-indigo-500 pl-4 text-slate-300 italic my-3">
+                            "Para un MVP inicial de 13 semanas, un monolito modular suele ser más rápido de desarrollar. Sin embargo, en el caso específico de VivaEventos existían dos requerimientos críticos que justificaban microservicios: primero, <strong>asimetría extrema de carga</strong> (durante un drop de boletería, el servicio de órdenes y catálogo recibe miles de peticiones por segundo, mientras que el servicio de auditoría o eventos no). Separarlos permite escalar horizontalmente solo el servicio de órdenes en Kubernetes sin duplicar memoria del resto del sistema. Segundo, <strong>aislamiento de fallas</strong>: si el proveedor de correos o la pasarela de pagos se cae, la venta de boletas y el escáner de acceso en puerta deben seguir operando sin colapsar."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-slate-900/80 border border-slate-800 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-indigo-300 mb-3">2. "¿Cómo garantizas que no haya sobreventa si 5.000 personas compran la última boleta a la vez?"</h3>
+                    <div class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                        <p><strong>Respuesta de Alto Nivel:</strong></p>
+                        <blockquote class="border-l-2 border-indigo-500 pl-4 text-slate-300 italic my-3">
+                            "Utilizamos un enfoque de <strong>dos capas</strong>: en la base de datos aplicamos <strong>Control de Concurrencia Optimista (@Version)</strong> en la entidad TicketTier. Si múltiples hilos intentan reducir la capacidad disponible al mismo tiempo, solo el primero que commitea tiene éxito; los demás reciben un <code>OptimisticLockException</code>. Para no sobrecargar la base de datos en picos extremos, el paso siguiente en producción es mover ese contador atómico a una clave de <strong>Redis (DECR)</strong> con un script Lua, reservando el cupo con TTL de 15 minutos en memoria antes de persistir la orden en PostgreSQL."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-slate-900/80 border border-slate-800 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-indigo-300 mb-3">3. "¿Por qué metiste un JWT dentro del código QR en lugar de un simple UUID?"</h3>
+                    <div class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                        <p><strong>Respuesta de Alto Nivel:</strong></p>
+                        <blockquote class="border-l-2 border-indigo-500 pl-4 text-slate-300 italic my-3">
+                            "En eventos masivos y conciertos, la conectividad 4G/5G en los accesos de puerta suele saturarse o caerse. Si el QR solo tuviera un ID autoincremental o UUID, el personal de logística requeriría una conexión 100% estable a la base de datos para saber si la boleta es auténtica. Al usar un <strong>JWT firmado criptográficamente con HMAC-SHA512</strong>, el dispositivo móvil puede validar la firma y los datos del comprador de forma <strong>offline</strong> con la clave pública, encolando la marca de 'USADA' para sincronizarse en cuanto vuelva a tener señal."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-slate-900/80 border border-slate-800 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-indigo-300 mb-3">4. "¿Qué es la Idempotencia y por qué es obligatoria en pagos?"</h3>
+                    <div class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                        <p><strong>Respuesta de Alto Nivel:</strong></p>
+                        <blockquote class="border-l-2 border-indigo-500 pl-4 text-slate-300 italic my-3">
+                            "La idempotencia significa que ejecutar una operación N veces produce exactamente el mismo resultado que ejecutarla una sola vez. En pasarelas de pago colombianas e internacionales, la red móvil del usuario puede cortarse justo cuando presiona 'Pagar'. El navegador reintenta la petición. En nuestro <code>payment-service</code>, cada intento lleva un <code>idempotencyKey</code> único. Si la clave ya existe en la base de datos, el servicio no genera una nueva transacción ni realiza un segundo cobro; devuelve la transacción previa en curso."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-slate-900/80 border border-slate-800 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-indigo-300 mb-3">5. "¿Por qué RabbitMQ en lugar de Kafka?"</h3>
+                    <div class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                        <p><strong>Respuesta de Alto Nivel:</strong></p>
+                        <blockquote class="border-l-2 border-indigo-500 pl-4 text-slate-300 italic my-3">
+                            "RabbitMQ es un <strong>Smart Broker</strong> ideal para enrutamiento transaccional de tareas y eventos de negocio (Order Confirmed &rarr; Generate Ticket &rarr; Send Email), con soporte nativo para colas de reintentos (*Dead-Letter Exchanges*), confirmaciones ACK/NACK y bajo consumo de recursos en desarrollo local. Apache Kafka, por el contrario, es un *Dumb Broker / Distributed Log* optimizado para ingesta masiva de millones de eventos por segundo (telemetría, logs, streaming). Para el MVP de boletería transaccional de VivaEventos, RabbitMQ ofreció la mejor relación entre simplicidad operativa y resiliencia."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-12 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 space-y-3">
+            <p class="font-mono text-slate-400">VivaEventos S.A.S. • Repositorio: <code>/home/juanjo/vivaeventos-backend</code></p>
+            <p>Diseñado con arquitectura de microservicios, Java 21, Spring Boot 3.3.4, PostgreSQL, RabbitMQ, Docker y Mailpit.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            themeVariables: {
+                darkMode: true,
+                background: '#090d16',
+                primaryColor: '#6366f1',
+                primaryTextColor: '#ffffff',
+                lineColor: '#818cf8',
+                secondaryColor: '#ec4899',
+                tertiaryColor: '#1e1b4b'
+            }
+        });
+        // Inicializar Iconos Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
